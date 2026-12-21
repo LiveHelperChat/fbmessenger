@@ -5,14 +5,15 @@ $ext = erLhcoreClassModule::getExtensionInstance('erLhcoreClassExtensionFbmessen
 // Load for which page callback is processed
 $fbpage = erLhcoreClassModelFBPage::fetch($Params['user_parameters']['id']);
 
-if (isset($_GET['hub_verify_token']) && $_GET['hub_verify_token'] == $fbpage->verify_token) {
+if ($fbpage instanceof erLhcoreClassModelFBPage && isset($_GET['hub_verify_token']) && is_string($_GET['hub_verify_token']) && (string)$fbpage->verify_token !== '' && hash_equals((string)$fbpage->verify_token, $_GET['hub_verify_token'])) {
 	if (isset($_GET['hub_mode']) && $_GET['hub_mode'] == 'subscribe') {
 	    
 	    if ($ext->settings['enable_debug'] == true) {
 	        erLhcoreClassLog::write('VERIFIED');
 	    }
 	    
-		echo $_GET['hub_challenge'];
+		header('Content-Type: text/plain; charset=utf-8');
+		echo is_string($_GET['hub_challenge'] ?? null) ? $_GET['hub_challenge'] : '';
 		exit;
 	}
 }

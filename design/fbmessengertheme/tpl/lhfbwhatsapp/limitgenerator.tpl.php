@@ -6,7 +6,7 @@ $phones = $instance->getPhones();
 <div>
 <h5><label><input type="checkbox" name="business_account[]" value="default"> Default</label></h5>
 <?php foreach ($phones as $phone)  : ?>
-    <label class="d-block"><input type="checkbox" name="phone_id[]" value="<?php echo htmlspecialchars($phone['id'])?>"> <?php echo $phone['display_phone_number'],' | ', $phone['verified_name'],' | ', $phone['code_verification_status'],' | ', $phone['quality_rating']?></label>
+    <label class="d-block"><input type="checkbox" name="phone_id[]" value="<?php echo htmlspecialchars($phone['id'])?>"> <?php echo htmlspecialchars($phone['display_phone_number'] . ' | ' . $phone['verified_name'] . ' | ' . $phone['code_verification_status'] . ' | ' . $phone['quality_rating'])?></label>
 <?php endforeach; ?>
 </div>
 
@@ -17,7 +17,7 @@ $phones = $instance->getPhones();
 <div>
     <h5><label><input type="checkbox" name="business_account[]" value="<?php echo htmlspecialchars($businessAccount->id)?>"> <?php echo htmlspecialchars($businessAccount->name)?></label></h5>
 <?php foreach ($instance->getPhones() as $phone)  : ?>
-    <label class="d-block"><input type="checkbox" name="phone_id[]" value="<?php echo htmlspecialchars($phone['id'])?>"> <?php echo $phone['display_phone_number'],' | ', $phone['verified_name'],' | ', $phone['code_verification_status'],' | ', $phone['quality_rating']?></label>
+    <label class="d-block"><input type="checkbox" name="phone_id[]" value="<?php echo htmlspecialchars($phone['id'])?>"> <?php echo htmlspecialchars($phone['display_phone_number'] . ' | ' . $phone['verified_name'] . ' | ' . $phone['code_verification_status'] . ' | ' . $phone['quality_rating'])?></label>
 <?php endforeach; ?>
 </div>
 <?php endforeach;?>

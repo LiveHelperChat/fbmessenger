@@ -15,28 +15,28 @@ try {
     $accessToken = $helper->getAccessToken();
 } catch(Facebook\Exceptions\FacebookResponseException $e) { ?>
     <?php
-    $errors[] = $e->getMessage();
+    $errors[] = htmlspecialchars($e->getMessage());
     $loginUrl = $helper->getLoginUrl(erLhcoreClassModule::getExtensionInstance('erLhcoreClassExtensionFbmessenger')->settings['standalone']['address'] . erLhcoreClassDesign::baseurl('fbmessenger/fbcallbackinstance'), $permissions);
     ?>
     <?php include(erLhcoreClassDesign::designtpl('lhkernel/validation_error.tpl.php'));?>
-    <a class="btn btn-default" href="<?php echo $loginUrl?>">Try login again!</a>
+    <a class="btn btn-default" href="<?php echo htmlspecialchars($loginUrl)?>">Try login again!</a>
     <?php return; ?>
 <?php } catch(Facebook\Exceptions\FacebookSDKException $e) { ?>
     <?php
-    $errors[] = $e->getMessage();
+    $errors[] = htmlspecialchars($e->getMessage());
     $loginUrl = $helper->getLoginUrl(erLhcoreClassModule::getExtensionInstance('erLhcoreClassExtensionFbmessenger')->settings['standalone']['address'] . erLhcoreClassDesign::baseurl('fbmessenger/fbcallbackinstance'), $permissions);
     ?>
     <?php include(erLhcoreClassDesign::designtpl('lhkernel/validation_error.tpl.php'));?>
-    <a class="btn btn-default" href="<?php echo $loginUrl?>">Try login again!</a>
+    <a class="btn btn-default" href="<?php echo htmlspecialchars($loginUrl)?>">Try login again!</a>
     <?php return; ?>
 <?php }
 if (! isset($accessToken)) {
     if ($helper->getError()) {
         /*header('HTTP/1.0 401 Unauthorized');
-        echo "Error: " . $helper->getError() . "\n";
-        echo "Error Code: " . $helper->getErrorCode() . "\n";
-        echo "Error Reason: " . $helper->getErrorReason() . "\n";
-        echo "Error Description: " . $helper->getErrorDescription() . "\n";*/
+        echo "Error: " . htmlspecialchars((string)$helper->getError()) . "\n";
+        echo "Error Code: " . htmlspecialchars((string)$helper->getErrorCode()) . "\n";
+        echo "Error Reason: " . htmlspecialchars((string)$helper->getErrorReason()) . "\n";
+        echo "Error Description: " . htmlspecialchars((string)$helper->getErrorDescription()) . "\n";*/
         header('Location: https://' . $_SESSION['lhc_instance'] . erLhcoreClassDesign::baseurl('fbmessenger/index'));
         exit;
     } else {
@@ -70,7 +70,7 @@ if (! $accessToken->isLongLived()) {
         $loginUrl = $helper->getLoginUrl(erLhcoreClassModule::getExtensionInstance('erLhcoreClassExtensionFbmessenger')->settings['standalone']['address'] . erLhcoreClassDesign::baseurl('fbmessenger/fbcallbackinstance'), $permissions); ?>
         <?php $errors[] = 'Error getting long-lived access token: ' . $helper->getMessage() ?>
         <?php include(erLhcoreClassDesign::designtpl('lhkernel/validation_error.tpl.php'));?>
-        <a class="btn btn-default" href="<?php echo $loginUrl?>">Try login again!</a>
+        <a class="btn btn-default" href="<?php echo htmlspecialchars($loginUrl)?>">Try login again!</a>
         <?php return; ?>
     <?php  }
 }
@@ -92,7 +92,7 @@ if (is_string($_SESSION['lhc_instance']) && !empty($_SESSION['lhc_instance']) &&
         exit;
 
     } catch (Exception $e) {
-        echo $e->getMessage();
+        echo htmlspecialchars($e->getMessage());
         exit;
     }
 

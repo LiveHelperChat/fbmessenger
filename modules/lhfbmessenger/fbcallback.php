@@ -9,7 +9,7 @@ $tpl->set('fb',$fb);
 try {
     $Result['content'] = $tpl->fetch();
 } catch (Exception $e) {
-    echo $e->getMessage();
+    echo htmlspecialchars($e->getMessage());
     exit;
 }
 

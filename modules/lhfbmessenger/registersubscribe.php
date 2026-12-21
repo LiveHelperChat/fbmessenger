@@ -11,7 +11,7 @@ try {
 
     $hash = sha1($bodyRequest.'_'.erLhcoreClassModule::getExtensionInstance('erLhcoreClassExtensionFbmessenger')->settings['standalone']['secret_hash']);
 
-    if ($hash == $Params['user_parameters']['hash']) {
+    if (is_string($Params['user_parameters']['hash']) && hash_equals($hash, $Params['user_parameters']['hash'])) {
         $requestBody = json_decode($bodyRequest,true);
 
         if ($requestBody['action'] == 'add') {

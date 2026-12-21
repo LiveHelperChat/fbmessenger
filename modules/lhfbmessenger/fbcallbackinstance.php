@@ -15,23 +15,23 @@ $loginUrl = $helper->getLoginUrl('https://' . erConfigClassLhConfig::getInstance
 try {
     $accessToken = $helper->getAccessToken();
 } catch(Facebook\Exceptions\FacebookResponseException $e) { ?>
-    <?php $errors[] = $e->getMessage() ?>
+    <?php $errors[] = htmlspecialchars($e->getMessage()) ?>
     <?php include(erLhcoreClassDesign::designtpl('lhkernel/validation_error.tpl.php'));?>
-    <a class="btn btn-default" href="<?php echo $loginUrl?>">Try login again!</a>
+    <a class="btn btn-default" href="<?php echo htmlspecialchars($loginUrl)?>">Try login again!</a>
     <?php return; ?>
 <?php } catch(Facebook\Exceptions\FacebookSDKException $e) { ?>
-    <?php $errors[] = $e->getMessage() ?>
+    <?php $errors[] = htmlspecialchars($e->getMessage()) ?>
     <?php include(erLhcoreClassDesign::designtpl('lhkernel/validation_error.tpl.php'));?>
-    <a class="btn btn-default" href="<?php echo $loginUrl?>">Try login again!</a>
+    <a class="btn btn-default" href="<?php echo htmlspecialchars($loginUrl)?>">Try login again!</a>
     <?php return; ?>
 <?php }
 if (! isset($accessToken)) {
     if ($helper->getError()) {
         header('HTTP/1.0 401 Unauthorized');
-        echo "Error: " . $helper->getError() . "\n";
-        echo "Error Code: " . $helper->getErrorCode() . "\n";
-        echo "Error Reason: " . $helper->getErrorReason() . "\n";
-        echo "Error Description: " . $helper->getErrorDescription() . "\n";
+        echo "Error: " . htmlspecialchars((string)$helper->getError()) . "\n";
+        echo "Error Code: " . htmlspecialchars((string)$helper->getErrorCode()) . "\n";
+        echo "Error Reason: " . htmlspecialchars((string)$helper->getErrorReason()) . "\n";
+        echo "Error Description: " . htmlspecialchars((string)$helper->getErrorDescription()) . "\n";
     } else {
         header('HTTP/1.0 400 Bad Request');
         echo 'Bad request';
@@ -56,7 +56,7 @@ if (! $accessToken->isLongLived()) {
     } catch (Facebook\Exceptions\FacebookSDKException $e) { ?>
         <?php $errors[] = 'Error getting long-lived access token: ' . $helper->getMessage() ?>
         <?php include(erLhcoreClassDesign::designtpl('lhkernel/validation_error.tpl.php'));?>
-        <a class="btn btn-default" href="<?php echo $loginUrl?>">Try login again!</a>
+        <a class="btn btn-default" href="<?php echo htmlspecialchars($loginUrl)?>">Try login again!</a>
         <?php return; ?>
     <?php  }
 }

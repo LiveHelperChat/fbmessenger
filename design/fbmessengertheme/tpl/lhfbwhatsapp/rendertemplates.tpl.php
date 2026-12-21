@@ -5,6 +5,6 @@
 <!--=========||=========-->
 <?php foreach ($phones as $phone) : ?>
     <option value="<?php echo $phone['id']?>" >
-        <?php echo $phone['display_phone_number'],' | ', $phone['verified_name'],' | ', $phone['code_verification_status'],' | ', $phone['quality_rating']?>
+        <?php echo htmlspecialchars($phone['display_phone_number'] . ' | ' . $phone['verified_name'] . ' | ' . $phone['code_verification_status'] . ' | ' . $phone['quality_rating'])?>
     </option>
 <?php endforeach; ?>

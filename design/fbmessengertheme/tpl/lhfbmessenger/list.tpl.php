@@ -16,7 +16,7 @@
     <tr>
         <td><?php echo $item->id?></td>
         <td><?php echo htmlspecialchars($item->name)?></td>
-        <td><?php echo $item->callback_url?></td>
+        <td><?php echo htmlspecialchars($item->callback_url)?></td>
         <td><?php if ($item->verified == 1) : ?>Yes<?php else : ?>No<?php endif;?></td>
         <td nowrap="">
             <a class="btn btn-secondary btn-xs csfr-required" href="<?php echo erLhcoreClassDesign::baseurl('fbmessenger/thread')?>/<?php echo $item->id?>/(action)/addbutton" ><?php echo erTranslationClassLhTranslation::getInstance()->getTranslation('module/fbmessenger','Add start button')?></a>

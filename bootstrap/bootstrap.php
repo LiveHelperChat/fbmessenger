@@ -249,8 +249,9 @@ class erLhcoreClassExtensionFbmessenger {
         ) {
             $tOptions = \erLhcoreClassModelChatConfig::fetch('fbmessenger_options');
             $data = (array)$tOptions->data;
-            if ($_GET['hub_verify_token'] == $data['whatsapp_verify_token'] && isset($_GET['hub_mode']) && $_GET['hub_mode'] == 'subscribe') {
-                echo $_GET['hub_challenge'];
+            if (isset($_GET['hub_verify_token']) && is_string($_GET['hub_verify_token']) && isset($data['whatsapp_verify_token']) && (string)$data['whatsapp_verify_token'] !== '' && hash_equals((string)$data['whatsapp_verify_token'], $_GET['hub_verify_token']) && isset($_GET['hub_mode']) && $_GET['hub_mode'] == 'subscribe') {
+                header('Content-Type: text/plain; charset=utf-8');
+                echo is_string($_GET['hub_challenge'] ?? null) ? $_GET['hub_challenge'] : '';
                 exit;
             }
         }

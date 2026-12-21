@@ -58,7 +58,7 @@
                 <select name="phone_sender_id" id="id_phone_sender_id" class="form-control form-control-sm" title="display_phone_number | verified_name | code_verification_status | quality_rating">
                     <?php foreach ($phones as $phone) : ?>
                         <option value="<?php echo $phone['id']?>" >
-                            <?php echo $phone['display_phone_number'],' | ', $phone['verified_name'],' | ', $phone['code_verification_status'],' | ', $phone['quality_rating']?>
+                            <?php echo htmlspecialchars($phone['display_phone_number'] . ' | ' . $phone['verified_name'] . ' | ' . $phone['code_verification_status'] . ' | ' . $phone['quality_rating'])?>
                         </option>
                     <?php endforeach; ?>
                 </select>

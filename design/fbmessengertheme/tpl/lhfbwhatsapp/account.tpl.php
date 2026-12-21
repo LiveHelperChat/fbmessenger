@@ -28,7 +28,7 @@
                     <?php echo htmlspecialchars((string)$item->department)?>
                 </td>
                 <td>
-                    <?php echo $item->business_account_id?>
+                    <?php echo htmlspecialchars((string)$item->business_account_id)?>
                 </td>
                 <td>
                     <?php if ($item->active == 1) : ?><span class="material-icons text-success">check</span><?php else : ?><span class="material-icons text-danger">cancel</span><?php endif; ?>

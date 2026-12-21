@@ -31,7 +31,7 @@
                 <td><?php echo htmlspecialchars($item->id)?></td>
                 <td>
                     <?php if ($item->profile_pic != '') : ?>
-                    <img class="img-responsive" width="60" src="<?php echo $item->profile_pic_front?>" />
+                    <img class="img-responsive" width="60" src="<?php echo htmlspecialchars((string)$item->profile_pic_front)?>" />
                     <?php else : ?>
                     N/A
                     <?php endif; ?>
@@ -40,7 +40,7 @@
                 <td><?php echo htmlspecialchars($item->user_id)?></td>
                 <td><?php echo htmlspecialchars($item->email)?></td>
                 <td><?php echo htmlspecialchars($item->phone)?></td>
-                <td><?php echo ucfirst($item->gender)?></td>
+                <td><?php echo htmlspecialchars(ucfirst((string)$item->gender))?></td>
                 <td><?php echo htmlspecialchars($item->first_name)?></td>
                 <td><?php echo htmlspecialchars($item->last_name)?></td>
                 <td><?php echo htmlspecialchars($item->auto_stop)?></td>
